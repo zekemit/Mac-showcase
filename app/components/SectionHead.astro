@@ -1,0 +1,19 @@
+---
+interface Props {
+  n: string;
+  label: string;
+  title: string;
+  id: string;
+  plain?: string;
+}
+const { n, label, title, id, plain } = Astro.props;
+---
+
+<header class="section-head">
+  <p class="section-mark"><span class="mono">§{n}</span> {label}</p>
+  <div class="section-title">
+    <h2 id={id} class="t-section">{title}</h2>
+    <slot />
+    {plain ? <p class="plain"><span class="label">In plain terms</span> {plain}</p> : null}
+  </div>
+</header>

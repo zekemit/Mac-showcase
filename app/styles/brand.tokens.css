@@ -1,0 +1,111 @@
+/* Mac "Ledger Spec" deltas on top of the studio tokens.css. Colour literals live only in *.tokens.css (R-COLOR-01).
+ * Contrast pairs are asserted by tests/unit/contrast.test.ts, which parses this file. */
+
+@font-face {
+  font-family: "Newsreader Variable";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin-wght.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/plex-mono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/plex-mono-500.woff2") format("woff2");
+}
+/* Metric-matched fallbacks: vertical metrics copied from the woff2 files (fontkit), so a swap keeps line boxes. */
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Georgia"), local("Times New Roman"), local("Liberation Serif"), local("DejaVu Serif");
+  ascent-override: 73.5%;
+  descent-override: 26.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Plex Mono Fallback";
+  src: local("Menlo"), local("Consolas"), local("DejaVu Sans Mono"), local("Courier New");
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+  size-adjust: 100%;
+}
+
+:root {
+  --font-serif: "Newsreader Variable", "Newsreader Fallback", Georgia, serif;
+  --font-mono: "IBM Plex Mono", "Plex Mono Fallback", ui-monospace, Menlo, monospace;
+  --font-sans: var(--font-serif);
+  --weight-display: 500;
+  --weight-mono-strong: 500;
+  --tracking-label: 0.04em;
+  --measure-prose: 62ch;
+  --container-max: 76rem;
+
+  /* Light: warm paper ledger */
+  --neutral-0: #ffffff;
+  --paper: #f6f4ef;
+  --paper-1: #efece5;
+  --paper-2: #e6e2d9;
+  --ink: #161514;
+  --ink-muted: #5c5a55;
+  --rule: #dad6cd;
+  --rule-strong: #7f7a70;
+  --vermilion: #b8330f;
+  --vermilion-hover: #9c2b0c;
+  --signal-pass: #1f6b3a;
+
+  --color-canvas: var(--paper);
+  --color-surface-1: var(--paper-1);
+  --color-surface-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-hairline: var(--rule);
+  --color-control-border: var(--rule-strong);
+  --color-danger: var(--vermilion);
+  --color-success: var(--signal-pass);
+  --color-block: var(--vermilion);
+  --color-pass: var(--signal-pass);
+  --accent: var(--vermilion);
+  --accent-ink: var(--neutral-0);
+  --accent-hover: var(--vermilion-hover);
+
+  --elevation-1: 0 1px 0 var(--rule);
+  --focus-ring: 0 0 0 2px var(--color-canvas), 0 0 0 4px var(--color-ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121211;
+    --paper-1: #1a1a18;
+    --paper-2: #23221f;
+    --ink: #ece9e2;
+    --ink-muted: #a3a098;
+    --rule: #2e2d2a;
+    --rule-strong: #7a766d;
+    --vermilion: #ff7a4d;
+    --vermilion-hover: #ff9670;
+    --signal-pass: #6fcf8e;
+
+    --color-canvas: var(--paper);
+    --color-surface-1: var(--paper-1);
+    --color-surface-2: var(--paper-2);
+    --color-ink: var(--ink);
+    --color-ink-muted: var(--ink-muted);
+    --color-hairline: var(--rule);
+    --color-control-border: var(--rule-strong);
+    --color-danger: var(--vermilion);
+    --color-success: var(--signal-pass);
+    --accent: var(--vermilion);
+    --accent-ink: var(--paper);
+    --accent-hover: var(--vermilion-hover);
+    --elevation-1: 0 1px 0 var(--rule);
+  }
+}

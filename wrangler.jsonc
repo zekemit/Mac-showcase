@@ -1,0 +1,16 @@
+// Cloudflare Workers Static Assets. No Worker script: every request is served from ./out,
+// with _headers (CSP, HSTS, etc.) applied by the asset layer. $0/mo.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "mac-showcase",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [{ "pattern": "mac.innocloud.net", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false }
+}
