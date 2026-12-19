@@ -1,0 +1,52 @@
+---
+import { HUD } from "../lib/content/page";
+import StatusChip from "./StatusChip.tsx";
+const STATE = { block: "Blocked", local: "Local", pass: "Routed" } as const;
+---
+
+<div class="hud" role="group" aria-labelledby="hud-title" data-hud>
+  <div class="hud-head">
+    <p class="label" id="hud-title">Route a request</p>
+    <p class="hud-hint">Pick a synthetic request to see where Mac sends it, and what stops it.</p>
+  </div>
+  <fieldset class="hud-options">
+    <legend class="sr-only">Synthetic request</legend>
+    {
+      HUD.map((o, i) => (
+        <label class="hud-option">
+          <input type="radio" name="hud" value={o.id} checked={i === 0} />
+          <span class="hud-option-label">{o.label}</span>
+        </label>
+      ))
+    }
+  </fieldset>
+  {
+    HUD.map((o) => (
+      <div class="hud-verdict" data-verdict={o.id} data-state={o.state}>
+        <p class="hud-prompt">{o.prompt}</p>
+        <ol class="hud-route" aria-label="Route">
+          {o.route.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+        <p class="hud-result">
+          <span class="state" data-state={o.state}>{STATE[o.state]}</span>
+          <span>{o.verdict}</span>
+        </p>
+        <StatusChip status={o.status} />
+      </div>
+    ))
+  }
+  <p class="sr-only" aria-live="polite" data-hud-live></p>
+</div>
+
+<script>
+  // Progressive enhancement only: CSS :has() swaps the verdicts; this announces the change.
+  const form = document.querySelector<HTMLElement>("[data-hud]");
+  const live = form?.querySelector<HTMLElement>("[data-hud-live]");
+  form?.addEventListener("change", (e) => {
+    const input = e.target as HTMLInputElement;
+    const v = form.querySelector<HTMLElement>(`[data-verdict="${input.value}"] .hud-result`);
+    if (live && v) live.textContent = v.textContent?.replace(/\s+/g, " ").trim() ?? "";
+  });
+</script>

@@ -1,0 +1,23 @@
+# Mac (mac-coach)
+
+> A self-hosted, privacy-hardened personal AI agent that separates academic coaching, health telemetry and venture strategy at the operating-system level, on a strict $10/month cloud budget. Built by Zeke Mitry (InnoCloud Web Studio).
+
+Status: Slices 0-3 merged and live; Slice 4 built and verified locally (awaiting live API key and human gate H4.1); Slice 4.5 (bounded offline RSI) spec complete.
+
+## Invariants enforced in code
+- Academic integrity: refuses to do assigned homework; Socratic coaching only.
+- Zero health egress (Option A): health and recovery telemetry is rendered locally by deterministic V-TEL templates and blocked fail-closed from cloud models and embedding batches.
+- OS-level partition isolation: Partition A (personal/academic) and Partition B (venture) run as separate Linux service users with mutually unreadable SQLite databases and 0700 API key directories.
+- Budget ceiling: one shared monthly ledger of input, output and total_thought_tokens; $5/month soft warning, $10/month hard cap.
+- Human-gated promotion: live cloud enablement and RSI prompt promotions need human CLI sign-off with one-command rollback.
+
+## Verification (reported at Slice 4 local verification)
+- 875 passing Vitest tests (0 failed in the Slice 4 Gemini suite)
+- 129/129 Slice 4 verification harness IDs green
+- 0 architectural dependency-boundary violations
+- 14/14 targeted security, routing and cost-accounting mutations killed
+- 12 managed systemd services and timers
+
+## Pages
+- [Showcase](https://mac.innocloud.net/): architecture explorer, guardrail trace simulator, RSI gate visualizer. All demos are static and use synthetic data.
+- [InnoCloud Web Studio](https://innocloud.com/)
